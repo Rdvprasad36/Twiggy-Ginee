@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="12" y1="8" x2="116" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FF9436"/>
+      <stop offset="100%" stop-color="#FC8019"/>
+    </linearGradient>
+    <linearGradient id="shine" x1="36" y1="40" x2="92" y2="96" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#FFE8D6"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="30" fill="url(#bg)"/>
+  <!-- Sparkle / genie magic above cloche -->
+  <path d="M64 20L66.8 27.2L74 30L66.8 32.8L64 40L61.2 32.8L54 30L61.2 27.2L64 20Z" fill="#FFF7DB"/>
+  <circle cx="84" cy="27" r="3" fill="#FFF7DB" opacity="0.9"/>
+  <!-- Cloche / genie dome top knob -->
+  <circle cx="64" cy="46" r="5" fill="#FFFFFF"/>
+  <!-- Serving cloche dome -->
+  <path d="M30 82C30 63.2223 45.2223 48 64 48C82.7777 48 98 63.2223 98 82H30Z" fill="url(#shine)"/>
+  <!-- Subtle steam/genie swirl cutout inside dome -->
+  <path d="M46 73C48.5 64 55.5 58 64 58" stroke="#FC8019" stroke-width="4" stroke-linecap="round" opacity="0.85"/>
+  <!-- Serving tray / genie lamp base -->
+  <rect x="22" y="86" width="84" height="10" rx="5" fill="#FFFFFF"/>
+  <path d="M36 96H92L86 104H42L36 96Z" fill="#FFE8D6"/>
+</svg>

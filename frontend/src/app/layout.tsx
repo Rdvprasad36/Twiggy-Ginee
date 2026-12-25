@@ -17,6 +17,9 @@ const body = Atkinson_Hyperlegible({
 export const metadata: Metadata = {
   title: "Twiggy Genie — Order food safely over MCP",
   description: "AI-powered food ordering assistant with hard diet, allergen, and confirmation guardrails.",
+  icons: {
+    icon: "/images/logo.svg",
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

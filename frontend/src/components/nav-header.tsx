@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { LogOut, MessageSquare, ReceiptText, User } from "lucide-react";
+import { LogOut, MapPin, MessageSquare, ReceiptText, User } from "lucide-react";
 import { api } from "@/lib/api";
 
 export function NavHeader({ userEmail, userCity }: { userEmail?: string | null; userCity?: string }) {
@@ -22,31 +22,36 @@ export function NavHeader({ userEmail, userCity }: { userEmail?: string | null; 
 
   return (
     <header
-      className="sticky top-0 z-30 border-b px-4 py-2.5"
+      className="sticky top-0 z-30 border-b px-4 py-2.5 shadow-[0_1px_12px_rgba(252,128,25,0.08)] backdrop-blur"
       style={{
         backgroundColor: "var(--surface-elevated)",
         borderColor: "var(--border)",
       }}
     >
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-3">
-        <Link href="/chat" className="flex items-center gap-2 font-bold tracking-tight">
-          <span
-            className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-sm font-bold text-white"
-            style={{ backgroundColor: "var(--leaf)" }}
-          >
-            TG
-          </span>
-          <span className="text-lg" style={{ fontFamily: "var(--font-display)" }}>
-            Twiggy Genie
-          </span>
-          {userCity && (
+        <Link href="/chat" className="flex items-center gap-2.5 font-bold tracking-tight">
+          <img
+            src="/images/logo.svg"
+            alt="Twiggy Genie logo"
+            className="h-9 w-9 rounded-xl object-cover shadow-sm"
+          />
+          <div className="flex flex-col leading-none">
             <span
-              className="hidden rounded-full px-2 py-0.5 text-xs font-medium sm:inline-block"
-              style={{ backgroundColor: "var(--surface-muted)", color: "var(--ink-muted)" }}
+              className="text-lg font-bold"
+              style={{ fontFamily: "var(--font-display)", color: "var(--ink)" }}
             >
-              {userCity}
+              Twiggy <span style={{ color: "var(--brand)" }}>Genie</span>
             </span>
-          )}
+            {userCity && (
+              <span
+                className="mt-0.5 inline-flex items-center gap-1 text-[11px] font-medium"
+                style={{ color: "var(--ink-muted)" }}
+              >
+                <MapPin className="h-3 w-3" style={{ color: "var(--brand)" }} aria-hidden="true" />
+                {userCity}
+              </span>
+            )}
+          </div>
         </Link>
 
         <nav className="flex items-center gap-1" aria-label="Main navigation">
@@ -56,10 +61,10 @@ export function NavHeader({ userEmail, userCity }: { userEmail?: string | null; 
               <Link
                 key={href}
                 href={href}
-                className="flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium transition-colors"
+                className="flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-sm font-semibold transition-colors"
                 style={{
-                  backgroundColor: active ? "var(--surface-muted)" : "transparent",
-                  color: active ? "var(--leaf)" : "var(--ink-muted)",
+                  backgroundColor: active ? "var(--brand-soft)" : "transparent",
+                  color: active ? "var(--brand)" : "var(--ink-muted)",
                 }}
               >
                 <Icon className="h-4 w-4" aria-hidden="true" />
@@ -72,7 +77,7 @@ export function NavHeader({ userEmail, userCity }: { userEmail?: string | null; 
             type="button"
             onClick={handleLogout}
             title={userEmail ? `Log out (${userEmail})` : "Log out"}
-            className="ml-1 flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-sm transition-colors hover:opacity-80"
+            className="ml-1 flex items-center gap-1.5 rounded-full px-2.5 py-1.5 text-sm transition-colors hover:opacity-75"
             style={{ color: "var(--ink-muted)" }}
           >
             <LogOut className="h-4 w-4" aria-hidden="true" />
