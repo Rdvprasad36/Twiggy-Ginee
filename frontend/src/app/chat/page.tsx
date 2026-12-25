@@ -25,6 +25,7 @@ export default function ChatPage() {
   const [profile, setProfile] = useState<UserProfile | null>(null);
   const [cart, setCart] = useState<Cart | null>(null);
   const [loadingInit, setLoadingInit] = useState(true);
+  const [usualPrompt, setUsualPrompt] = useState<string | null>(null);
   const [sheetOpen, setSheetOpen] = useState(false);
   const [input, setInput] = useState("");
   const [voiceSupported, setVoiceSupported] = useState(false);
@@ -67,10 +68,14 @@ export default function ChatPage() {
       setVoiceSupported(Boolean(w.SpeechRecognition || w.webkitSpeechRecognition));
     }
 
-    Promise.all([api.getProfile(), api.getCart()])
-      .then(([p, c]) => {
+    Promise.all([api.getProfile(), api.getCart(), api.getPreferences().catch(() => ({ total_orders: 0, usuals: [] }))])
+      .then(([p, c, prefs]) => {
         setProfile(p.profile);
         setCart(c.cart);
+        const top = prefs.usuals?.[0];
+        if (top) {
+          setUsualPrompt(`Your usual: ${top.dish_name} from ${top.restaurant_name}?`);
+        }
       })
       .catch((err) => {
         if ((err as { status?: number }).status === 401) {
@@ -141,6 +146,7 @@ export default function ChatPage() {
                 </p>
                 <div className="mt-5 flex flex-wrap justify-center gap-2">
                   {[
+                    ...(usualPrompt ? [usualPrompt] : []),
                     "Something spicy under 300 in 30 mins",
                     "Jain dinner without dairy",
                     "Show me desserts under 150",

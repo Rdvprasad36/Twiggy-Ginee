@@ -171,4 +171,17 @@ export const api = {
 
   cancelOrder: (id: string) =>
     apiFetch<{ order: OrderRecord }>(`/api/v1/orders/${id}/cancel`, { method: "POST" }),
+
+  getPreferences: () =>
+    apiFetch<{
+      total_orders: number;
+      usuals: {
+        restaurant_id: string;
+        restaurant_name: string;
+        dish_id: string;
+        dish_name: string;
+        times_ordered: number;
+        last_price: number;
+      }[];
+    }>("/api/v1/preferences"),
 };

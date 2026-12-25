@@ -1,6 +1,7 @@
 import { google } from "@ai-sdk/google";
 import { convertToModelMessages, stepCountIs, streamText, type UIMessage } from "ai";
 import { getCart } from "@/core/cart";
+import { getUserPreferences } from "@/core/preferences";
 import { checkRateLimit } from "@/core/ratelimit";
 import { getSql } from "@/lib/db";
 import { getGeminiModel } from "@/lib/crypto";
@@ -99,7 +100,7 @@ export async function POST(request: Request) {
   const sql = getSql();
   const session = await getOrCreateSession(user.id, body?.session_id);
   const currentTurn = session.turn + 1;
-  const cart = await getCart(user);
+  const [cart, prefs] = await Promise.all([getCart(user), getUserPreferences(user.id)]);
 
   // If previous preview exists & total > 2000 & user just said yes once already, mark high_value_acked on second yes
   let highValueAcked = session.high_value_acked;
@@ -163,7 +164,7 @@ export async function POST(request: Request) {
   try {
     const result = streamText({
       model: google(modelId),
-      system: buildGenieSystemPrompt(user, cart.items.length > 0),
+      system: buildGenieSystemPrompt(user, cart.items.length > 0, prefs.usuals),
       messages: modelMessages,
       tools,
       stopWhen: stepCountIs(6),
