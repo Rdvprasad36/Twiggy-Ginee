@@ -4,7 +4,18 @@ Order food safely from Genie (web chat) or any MCP-compatible AI assistant (Clau
 
 Built with **Next.js 16**, **TypeScript**, **Neon Postgres**, **`mcp-handler` v2**, **Vercel AI SDK v7**, and **Gemini (`gemini-3.5-flash-lite`)** (free tiers only).
 
+## Live URLs
+- **Web app & unified MCP endpoint**: https://twiggy-genie-web-alpha.vercel.app
+- **MCP endpoint**: `https://twiggy-genie-web-alpha.vercel.app/mcp`
+- **Eval token endpoint**: `https://twiggy-genie-web-alpha.vercel.app/api/eval/token`
+- **Backend API origin** (proxied by frontend rewrites): https://twiggy-genie-api-psi.vercel.app
+
 ## Verified proof
+- **Live Vercel production checks**:
+  - `POST /api/auth/signup` → HTTP `201`
+  - `POST /api/eval/token` → HTTP `201`
+  - `POST /api/chat` → HTTP `200`, SSE streaming `text-delta`
+  - `scripts/test-mcp.ts` against `https://twiggy-genie-web-alpha.vercel.app/mcp` → **PASS** (full 8-tool lifecycle: `search_restaurants` → `add_to_cart` → `preview_order` → `place_order` → `track_order` → `cancel_order`)
 - **Database seed (idempotent)**:
   - Run 1: `restaurants_inserted: 120`, `restaurants_total: 120`, `dishes_inserted: 3000`, `dishes_total: 3000`
   - Run 2: `restaurants_inserted: 0`, `restaurants_total: 120`, `dishes_inserted: 0`, `dishes_total: 3000`

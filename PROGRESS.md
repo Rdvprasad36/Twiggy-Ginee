@@ -7,7 +7,7 @@
 | 2 | Auth, profile, tokens, `/api/eval/token`, rate limits | done | Signup/login/logout, profile, personal tokens, `/api/eval/token`, Postgres rate limits. |
 | 3 | Commerce core + REST API + guardrails + order simulator + tests | done | 12/12 unit tests + 5/5 live Neon Postgres integration tests passing. |
 | 4 | MCP server (8 tools) + full order script | done | `scripts/test-mcp.ts` PASS on both `localhost:3001/mcp` and frontend rewrite `localhost:3000/mcp`. |
-| 5 | Deploy both apps to Vercel; verify `/mcp` and streaming through frontend URL | pending | Frontend rewrite verified locally; ready for Vercel deploy once logged in. |
+| 5 | Deploy both apps to Vercel; verify `/mcp` and streaming through frontend URL | done | Live: `twiggy-genie-web-alpha.vercel.app` (frontend) & `twiggy-genie-api-psi.vercel.app` (backend). Signup, eval token, streaming chat, and MCP order all PASS live. |
 | 6 | Genie agent (Gemini only, confirmation gate, streaming) | done | 5/5 gate tests passing; live SSE streaming verified through frontend rewrite; G2 preference memory added. |
 | 7 | Frontend screens (chat, ticket, tool trace, profile, orders, mobile sheet) | done | All 9 Next.js routes built; G2 `"Your usual"` suggestion pill wired. |
 | 8 | Evals over all 40 intents in `data/intents.json`, real results in README | done | **40/40 passed (100.0%), 0 violations, avg 2.27 tool calls, p50 3921ms, p95 8140ms.** |
@@ -26,4 +26,4 @@
 - [x] `scripts/test-mcp.ts` on `localhost:3001/mcp` and `localhost:3000/mcp` (PASS)
 - [x] Live Genie streaming on `localhost:3000/api/chat` (HTTP 200 SSE)
 - [x] Full 40-intent eval (`40/40`, 0 violations)
-- [ ] Live Vercel deployment & verification
+- [x] Live Vercel deployment & verification (`https://twiggy-genie-web-alpha.vercel.app`)
